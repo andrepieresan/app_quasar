@@ -1,4 +1,4 @@
-# App Product w/ QUASAR (app-quasar)
+# App Product w/ QUASAR FRAMEWORK
 
 APP SIMPLES DE EXEMPLO UTILIZANDO TYPESCRIPT COM QUASAR FRAMEWORK
 ## Install the dependencies

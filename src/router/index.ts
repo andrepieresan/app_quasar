@@ -1,4 +1,6 @@
 import { defineRouter } from '#q-app/wrappers';
+import { authState, clearSession, hasRole, refreshProfile } from 'src/services/auth';
+import type { UserRole } from 'src/types/api';
 import {
   createMemoryHistory,
   createRouter,
@@ -29,6 +31,50 @@ export default defineRouter((/* { store, ssrContext } */) => {
     // quasar.conf.js -> build -> vueRouterMode
     // quasar.conf.js -> build -> publicPath
     history: createHistory(process.env.VUE_ROUTER_BASE),
+  });
+
+  Router.beforeEach(async (to) => {
+    const requiresAuth = to.matched.some((route) => route.meta.requiresAuth);
+    const guestOnly = to.matched.some((route) => route.meta.guestOnly);
+
+    if (guestOnly && authState.token) {
+      return { path: '/' };
+    }
+
+    if (!requiresAuth) {
+      return true;
+    }
+
+    if (!authState.token) {
+      return to.fullPath === '/'
+        ? { path: '/login' }
+        : {
+            path: '/login',
+            query: { redirect: to.fullPath },
+          };
+    }
+
+    if (!authState.user) {
+      try {
+        await refreshProfile();
+      } catch {
+        clearSession();
+        return {
+          path: '/login',
+          query: { redirect: to.fullPath },
+        };
+      }
+    }
+
+    const requiredRoles = to.matched
+      .map((route) => route.meta.roles as UserRole[] | undefined)
+      .find((roles) => roles && roles.length > 0);
+
+    if (!hasRole(requiredRoles)) {
+      return { path: '/' };
+    }
+
+    return true;
   });
 
   return Router;

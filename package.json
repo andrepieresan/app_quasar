@@ -2,8 +2,8 @@
   "name": "app-quasar",
   "version": "0.0.1",
   "description": "APP SIMPLES DE EXEMPLO UTILIZANDO TYPESCRIPT COM QUASAR FRAMEWORK",
-  "productName": "App Product w/ QUASAR",
-  "author": "andrepieresan <andre.pieresan@dealerup.com.br>",
+  "productName": "STORE DA GALERA",
+  "author": "andrepieresan <andrepieresan@gmail.com>",
   "type": "module",
   "private": true,
   "scripts": {
